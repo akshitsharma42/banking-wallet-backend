@@ -38,6 +38,11 @@ app.use('/receipts', express.static(path.join(__dirname, 'receipts')));
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api', require('./routes/transactionRoutes'));
 
+// Root route
+app.get('/', (req, res) => {
+  res.json({ message: 'SecureWallet API is running 🚀', docs: '/api/health' });
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
